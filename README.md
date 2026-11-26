@@ -1,5 +1,10 @@
 # AgentFX
 
+[![CI](https://github.com/agentfxhq/agentfx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agentfxhq/agentfx/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/agentfxhq/agentfx)](https://github.com/agentfxhq/agentfx/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.agentfxhq%2Fagentfx-3CBF87)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.agentfxhq/agentfx)
+
 **Motion graphics and video effects for AI agents.** A native CPU/GPU renderer, no browser.
 
 <p>

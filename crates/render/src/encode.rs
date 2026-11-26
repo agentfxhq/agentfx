@@ -759,6 +759,12 @@ impl Encoder {
         }
         // (review M3 #7) RGBA pipe: ffmpeg converts; make it BT.709 limited like reel's
         if !opts.yuv { vf.push("scale=out_color_matrix=bt709:out_range=tv".into()); }
+        if !upload {
+            // ffmpeg 8 takes colour properties from the frames: untagged raw/VFW input left
+            // primaries and transfer "unknown" and, for I420, got squeezed from an assumed
+            // full range to tv. reel's YUV already is BT.709 limited, so tag the frames.
+            vf.push("setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv".into());
+        }
         if !vf.is_empty() { push(&["-vf", &vf.join(",")]); }
         match opts.codec {
             // deblock -1,-1 (M4b): slightly less blocky shadow gradients at equal size and SSIM
